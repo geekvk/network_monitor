@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/theme/theme_scope.dart';
 import '../../domain/usecases/get_call_by_id.dart';
 import '../../domain/usecases/watch_calls.dart';
 import '../viewmodels/call_detail_view_model.dart';
@@ -43,23 +44,27 @@ class CallDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Theme at page level so the screen's own context reads the monitor
+    // theme, not the host app's.
     return MonitorProviders(
-      child: ChangeNotifierProvider(
-        create: (c) => CallDetailViewModel(
-          callId: callId,
-          getCallById: c.read<GetCallById>(),
-          watchCalls: c.read<WatchCalls>(),
-        ),
-        child: Consumer<CallDetailViewModel>(
-          builder: (context, vm, _) {
-            final detail = vm.detail;
-            if (detail == null) return CallNotFoundScreen(callId: callId);
-            return ServiceScreen(
-              detail: detail,
-              initialTab: initialTab,
-              initialDirection: initialDirection,
-            );
-          },
+      child: NmThemeScope(
+        child: ChangeNotifierProvider(
+          create: (c) => CallDetailViewModel(
+            callId: callId,
+            getCallById: c.read<GetCallById>(),
+            watchCalls: c.read<WatchCalls>(),
+          ),
+          child: Consumer<CallDetailViewModel>(
+            builder: (context, vm, _) {
+              final detail = vm.detail;
+              if (detail == null) return CallNotFoundScreen(callId: callId);
+              return ServiceScreen(
+                detail: detail,
+                initialTab: initialTab,
+                initialDirection: initialDirection,
+              );
+            },
+          ),
         ),
       ),
     );

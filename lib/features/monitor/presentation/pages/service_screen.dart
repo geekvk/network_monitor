@@ -35,16 +35,16 @@ class _ServiceScreenState extends State<ServiceScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(
-      length: NmDetailTab.values.length,
-      vsync: this,
-      initialIndex: _tabIndex,
-    )
-      ..addListener(() {
-        if (_tabController.index != _tabIndex) {
-          setState(() => _tabIndex = _tabController.index);
-        }
-      });
+    _tabController =
+        TabController(
+          length: NmDetailTab.values.length,
+          vsync: this,
+          initialIndex: _tabIndex,
+        )..addListener(() {
+          if (_tabController.index != _tabIndex) {
+            setState(() => _tabIndex = _tabController.index);
+          }
+        });
   }
 
   @override
@@ -90,55 +90,63 @@ class _ServiceScreenState extends State<ServiceScreen>
             overflow: TextOverflow.ellipsis,
           ),
         ),
+        // Summary, toggle and tabs stay put; only the tab content scrolls.
         body: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.only(bottom: NmSpacing.s24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: NmSpacing.screenH,
-                  child: Column(
-                    children: [
-                      const SizedBox(height: NmSpacing.s8),
-                      NmDetailSummaryCard(
-                        method: widget.detail.method,
-                        fullUrl: widget.detail.fullUrl,
-                        statusCode: widget.detail.statusCode,
-                        isPending: widget.detail.isPending,
-                        errorType: widget.detail.errorType,
-                        durationLabel: widget.detail.durationLabel,
-                        sizeLabel: widget.detail.sizeLabel,
-                      ),
-                      const SizedBox(height: NmSpacing.s12),
-                      NmDirectionToggle(
-                        selected: _direction,
-                        onChanged: (dir) => setState(() => _direction = dir),
-                      ),
-                    ],
-                  ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: NmSpacing.screenH,
+                child: Column(
+                  children: [
+                    const SizedBox(height: NmSpacing.s8),
+                    NmDetailSummaryCard(
+                      method: widget.detail.method,
+                      fullUrl: widget.detail.fullUrl,
+                      statusCode: widget.detail.statusCode,
+                      isPending: widget.detail.isPending,
+                      errorType: widget.detail.errorType,
+                      durationLabel: widget.detail.durationLabel,
+                      sizeLabel: widget.detail.sizeLabel,
+                    ),
+                    const SizedBox(height: NmSpacing.s12),
+                    NmDirectionToggle(
+                      selected: _direction,
+                      onChanged: (dir) => setState(() => _direction = dir),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: NmSpacing.s12),
-                Padding(
-                  padding: NmSpacing.screenH,
-                  child: TabBar(
-                    controller: _tabController,
-                    isScrollable: true,
-                    tabs: [
-                      const Tab(height: NmSizes.tabHeight, text: 'Body'),
-                      Tab(height: NmSizes.tabHeight, text: 'Headers (${_headers.length})'),
-                      const Tab(height: NmSizes.tabHeight, text: 'Cookies'),
-                      const Tab(height: NmSizes.tabHeight, text: 'Info'),
-                    ],
-                  ),
+              ),
+              const SizedBox(height: NmSpacing.s12),
+              Padding(
+                padding: NmSpacing.screenH,
+                child: TabBar(
+                  controller: _tabController,
+                  isScrollable: true,
+                  tabs: [
+                    const Tab(height: NmSizes.tabHeight, text: 'Body'),
+                    Tab(
+                      height: NmSizes.tabHeight,
+                      text: 'Headers (${_headers.length})',
+                    ),
+                    const Tab(height: NmSizes.tabHeight, text: 'Cookies'),
+                    const Tab(height: NmSizes.tabHeight, text: 'Info'),
+                  ],
                 ),
-                const SizedBox(height: NmSpacing.s16),
-                Padding(
-                  padding: NmSpacing.screenH,
+              ),
+              const SizedBox(height: NmSpacing.s16),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    NmSpacing.screen,
+                    0,
+                    NmSpacing.screen,
+                    NmSpacing.s16,
+                  ),
                   child: _buildActiveTabContent(),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
@@ -146,11 +154,19 @@ class _ServiceScreenState extends State<ServiceScreen>
   }
 
   Widget _buildActiveTabContent() {
+    // The code panel scrolls itself (so its Pretty/Raw row stays visible);
+    // the lists scroll as a whole.
     return switch (_tabIndex) {
       0 => NmCodePanel(rawContent: _body),
-      1 => NmKeyValueList(entries: _headers, emptyText: 'No headers'),
-      2 => NmKeyValueList(entries: _cookies, emptyText: 'No cookies'),
-      _ => NmInfoTable(entries: _info, emptyText: 'No info'),
+      1 => SingleChildScrollView(
+        child: NmKeyValueList(entries: _headers, emptyText: 'No headers'),
+      ),
+      2 => SingleChildScrollView(
+        child: NmKeyValueList(entries: _cookies, emptyText: 'No cookies'),
+      ),
+      _ => SingleChildScrollView(
+        child: NmInfoTable(entries: _info, emptyText: 'No info'),
+      ),
     };
   }
 }
