@@ -2,7 +2,6 @@
 // Colour is always paired with a code or label so meaning never depends on colour alone.
 
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/painting.dart';
 import 'package:network_monitor/core/theme/token.dart';
 
 import 'colors.dart';
