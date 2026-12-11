@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:network_monitor/core/routes/app_router.dart';
 import 'package:network_monitor/core/theme/dimension.dart';
 import 'package:network_monitor/core/theme/token.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/theme_scope.dart';
 import '../viewmodels/monitor_view_model.dart';
+import 'call_detail_page.dart';
 import '../widgets/nm_call_card.dart';
 import '../widgets/nm_empty_state.dart';
 import '../widgets/nm_filter_chips.dart';
@@ -137,7 +137,7 @@ class _PopulatedScreenState extends State<PopulatedScreen> {
                       final call = filteredCalls[index];
                       return NmCallCard(
                         call: call,
-                        onTap: () => context.openService(call),
+                        onTap: () => CallDetailPage.open(context, call.id),
                       );
                     },
                   ),
