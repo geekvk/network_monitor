@@ -1,7 +1,7 @@
 /// Network monitor for Dio: captures requests and shows them in-app.
 ///
 /// ```dart
-/// import 'package:network_monitor/network_monitor.dart';
+/// import 'package:dio_traffic/dio_traffic.dart';
 ///
 /// dio.interceptors.add(NetworkMonitor.interceptor);
 /// NetworkMonitor.open(context);

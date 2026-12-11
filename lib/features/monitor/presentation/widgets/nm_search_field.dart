@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:network_monitor/core/theme/dimension.dart';
+import 'package:dio_traffic/core/theme/dimension.dart';
 
 class NmSearchField extends StatelessWidget {
   const NmSearchField({

@@ -1,4 +1,4 @@
-name: network_monitor
+name: dio_traffic
 description: Reusable dark-themed Flutter network traffic inspector UI for monitoring and inspecting HTTP requests and responses.
 version: 1.0.0
 repository: https://github.com/geekvk/network_monitor.git
