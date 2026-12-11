@@ -43,16 +43,15 @@ class _SetupGuideScreenState extends State<SetupGuideScreen> {
       ),
     );
 
-    // Step 2: Attach your network interceptor to Dio once during client setup.
-    // Example:
-    // dio.interceptors.add(NetworkMonitor.interceptor);
+    // Step 2: attach the interceptor once, when you create your Dio client.
+    dio.interceptors.add(NetworkMonitor.interceptor);
     return dio;
   }
 
   Future<void> _sendSampleRequest() async {
     setState(() => _lastStatus = 'Sending GET /todos/1...');
     try {
-      final response = await _dio.get>('/todos/1');
+      final response = await _dio.get<dynamic>('/todos/1');
       if (!mounted) return;
       setState(() {
         _lastStatus = 'Completed with HTTP ${response.statusCode ?? 200}';
@@ -63,12 +62,6 @@ class _SetupGuideScreenState extends State<SetupGuideScreen> {
         _lastStatus = 'Dio error: ${e.type.name}';
       });
     }
-  }
-
-  void _openRoute(Widget screen) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => screen),
-    );
   }
 
   @override
@@ -104,11 +97,9 @@ dio.interceptors.add(NetworkMonitor.interceptor);''',
             stepNumber: '3',
             title: 'Launch the inspector UI',
             subtitle:
-            'Each screen wraps itself in NmThemeScope, so the dark monitor theme stays isolated from your host app theme.',
+            'Open the monitor from anywhere with a BuildContext. It uses its own dark theme, so your app theme is untouched.',
             codeSnippet: '''
-Navigator.of(context).push(
-  MaterialPageRoute(builder: (_) => const PopulatedScreen()),
-);''',
+NetworkMonitor.open(context);''',
           ),
           const SizedBox(height: 20),
           Text(
@@ -134,20 +125,13 @@ Navigator.of(context).push(
                   ),
                   const SizedBox(height: 12),
                   FilledButton(
-                    onPressed: () => _openRoute(const PopulatedScreen()),
-                    child: const Text('Open Populated Monitor'),
+                    onPressed: () => NetworkMonitor.open(context),
+                    child: const Text('Open Network Monitor'),
                   ),
                   const SizedBox(height: 8),
                   OutlinedButton(
-                    onPressed: () => _openRoute(
-                      const PopulatedScreen(initialCalls: []),
-                    ),
-                    child: const Text('Open Empty State'),
-                  ),
-                  const SizedBox(height: 8),
-                  OutlinedButton(
-                    onPressed: () => _openRoute(const ServiceScreen()),
-                    child: const Text('Open Call Detail Inspector'),
+                    onPressed: NetworkMonitor.clear,
+                    child: const Text('Clear Captured Calls'),
                   ),
                 ],
               ),

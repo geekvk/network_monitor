@@ -55,7 +55,7 @@ abstract final class NmTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       colorScheme: scheme,
-      fontFamily: NmFonts.sans,
+      fontFamily: NmFonts.sansQualified,
       textTheme: text,
       scaffoldBackgroundColor: NmColors.background,
       canvasColor: NmColors.background,

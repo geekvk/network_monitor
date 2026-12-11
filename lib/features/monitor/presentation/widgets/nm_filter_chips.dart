@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:dio_traffic/core/theme/dimension.dart';
 import 'package:dio_traffic/core/theme/token.dart';
+import 'package:dio_traffic/core/theme/typography.dart';
 
 import 'nm_captured_call.dart';
 
@@ -39,7 +40,12 @@ class NmFilterChips extends StatelessWidget {
             label: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(category.label),
+                // The chip theme's state-based labelStyle drops the font family,
+                // so set the package font here (colour still comes from the theme).
+                Text(
+                  category.label,
+                  style: const TextStyle(fontFamily: NmFonts.sans, package: NmFonts.package),
+                ),
                 const SizedBox(width: NmSpacing.s4),
                 Text(
                   '$count',
