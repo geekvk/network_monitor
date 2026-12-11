@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
-import 'package:network_monitor/features/monitor/presentation/pages/call_detail_page.dart';
-import 'package:network_monitor/features/monitor/presentation/pages/network_monitor_page.dart';
-import 'package:network_monitor/features/monitor/presentation/widgets/nm_call_detail.dart';
+import 'package:dio_traffic/features/monitor/presentation/pages/call_detail_page.dart';
+import 'package:dio_traffic/features/monitor/presentation/pages/network_monitor_page.dart';
+import 'package:dio_traffic/features/monitor/presentation/widgets/nm_call_detail.dart';
 
 import 'app_routes.dart';
 

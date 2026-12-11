@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:network_monitor/core/theme/dimension.dart';
-import 'package:network_monitor/core/theme/theme.dart';
-import 'package:network_monitor/core/theme/token.dart';
+import 'package:dio_traffic/core/theme/dimension.dart';
+import 'package:dio_traffic/core/theme/theme.dart';
+import 'package:dio_traffic/core/theme/token.dart';
 
 class NmEmptyState extends StatelessWidget {
   const NmEmptyState({

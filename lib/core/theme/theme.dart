@@ -4,8 +4,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:network_monitor/core/theme/token.dart';
-import 'package:network_monitor/core/theme/typography.dart';
+import 'package:dio_traffic/core/theme/token.dart';
+import 'package:dio_traffic/core/theme/typography.dart';
 
 import 'colors.dart';
 import 'dimension.dart';
@@ -55,7 +55,7 @@ abstract final class NmTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       colorScheme: scheme,
-      fontFamily: NmFonts.sans,
+      fontFamily: NmFonts.sansQualified,
       textTheme: text,
       scaffoldBackgroundColor: NmColors.background,
       canvasColor: NmColors.background,

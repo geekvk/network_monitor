@@ -8,7 +8,7 @@ import 'colors.dart';
 
 /// Font family names as declared in the package's pubspec.
 abstract final class NmFonts {
-  static const String package = 'network_monitor';
+  static const String package = 'dio_traffic';
   static const String sans = 'Inter';
   static const String mono = 'JetBrainsMono';
 

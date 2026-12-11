@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:network_monitor/core/theme/dimension.dart';
-import 'package:network_monitor/core/theme/theme.dart';
-import 'package:network_monitor/core/theme/token.dart';
+import 'package:dio_traffic/core/theme/dimension.dart';
+import 'package:dio_traffic/core/theme/theme.dart';
+import 'package:dio_traffic/core/theme/token.dart';
 
 import 'nm_call_detail.dart';
 
@@ -41,9 +41,8 @@ class _NmCodePanelState extends State<NmCodePanel> {
   Future<void> _copyBody(String text) async {
     await Clipboard.setData(ClipboardData(text: text));
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Copied body')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Copied body')));
   }
 
   List<InlineSpan> _highlightLine(String line, NmTokens nm) {
@@ -62,7 +61,9 @@ class _NmCodePanelState extends State<NmCodePanel> {
       final colonIdx = prefix.lastIndexOf(':');
 
       if (quoteStart > 0) {
-        spans.add(TextSpan(text: prefix.substring(0, quoteStart), style: nm.mono.code));
+        spans.add(
+          TextSpan(text: prefix.substring(0, quoteStart), style: nm.mono.code),
+        );
       }
       spans.add(
         TextSpan(
@@ -71,7 +72,12 @@ class _NmCodePanelState extends State<NmCodePanel> {
         ),
       );
       if (quoteEnd + 1 < colonIdx) {
-        spans.add(TextSpan(text: prefix.substring(quoteEnd + 1, colonIdx), style: nm.mono.code));
+        spans.add(
+          TextSpan(
+            text: prefix.substring(quoteEnd + 1, colonIdx),
+            style: nm.mono.code,
+          ),
+        );
       }
       spans.add(
         TextSpan(
@@ -157,42 +163,52 @@ class _NmCodePanelState extends State<NmCodePanel> {
           ],
         ),
         const SizedBox(height: NmSpacing.s12),
-        // Near-black code panel
-        Container(
-          width: double.infinity,
-          decoration: NmTheme.codePanelDecoration,
-          padding: const EdgeInsets.symmetric(
-            horizontal: NmSpacing.s12,
-            vertical: NmSpacing.s16,
-          ),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (int i = 0; i < lines.length; i++)
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(
-                        width: lineNumberWidth,
-                        child: Text(
-                          '${i + 1}',
-                          style: nm.mono.lineNumber,
-                          textAlign: TextAlign.right,
-                        ),
+        // Near-black code panel. Takes the remaining height (shrinks for short
+        // bodies) and scrolls vertically and horizontally inside it.
+        Flexible(
+          child: Container(
+            width: double.infinity,
+            decoration: NmTheme.codePanelDecoration,
+            padding: const EdgeInsets.symmetric(
+              horizontal: NmSpacing.s12,
+              vertical: NmSpacing.s16,
+            ),
+            child: SingleChildScrollView(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (int i = 0; i < lines.length; i++)
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            width: lineNumberWidth,
+                            child: Text(
+                              '${i + 1}',
+                              style: nm.mono.lineNumber,
+                              textAlign: TextAlign.right,
+                            ),
+                          ),
+                          const SizedBox(width: NmSpacing.s12),
+                          Text.rich(
+                            TextSpan(
+                              children: _format == NmBodyFormat.pretty
+                                  ? _highlightLine(lines[i], nm)
+                                  : [
+                                      TextSpan(
+                                        text: lines[i],
+                                        style: nm.mono.code,
+                                      ),
+                                    ],
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(width: NmSpacing.s12),
-                      Text.rich(
-                        TextSpan(
-                          children: _format == NmBodyFormat.pretty
-                              ? _highlightLine(lines[i], nm)
-                              : [TextSpan(text: lines[i], style: nm.mono.code)],
-                        ),
-                      ),
-                    ],
-                  ),
-              ],
+                  ],
+                ),
+              ),
             ),
           ),
         ),

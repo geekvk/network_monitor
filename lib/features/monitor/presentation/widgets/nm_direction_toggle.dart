@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:network_monitor/core/theme/dimension.dart';
+import 'package:dio_traffic/core/theme/dimension.dart';
 
 import 'nm_call_detail.dart';
 

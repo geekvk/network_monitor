@@ -2,7 +2,7 @@
 // Use it at the root of each monitor route (or once around the monitor's own Navigator).
 
 import 'package:flutter/material.dart';
-import 'package:network_monitor/core/theme/theme.dart';
+import 'package:dio_traffic/core/theme/theme.dart';
 
 
 /// Applies the monitor theme to [child], replacing whatever theme the host app provides.

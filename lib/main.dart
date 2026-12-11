@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:network_monitor/core/routes/app_router.dart';
-import 'package:network_monitor/core/theme/theme.dart';
+import 'package:dio_traffic/core/routes/app_router.dart';
+import 'package:dio_traffic/core/theme/theme.dart';
 
 void main() {
   runApp(const NetworkMonitorApp());

@@ -2,7 +2,7 @@
 // status and method colours, JSON syntax colours, code panel surfaces and monospace text roles.
 
 import 'package:flutter/material.dart';
-import 'package:network_monitor/core/theme/typography.dart';
+import 'package:dio_traffic/core/theme/typography.dart';
 
 import 'colors.dart';
 
