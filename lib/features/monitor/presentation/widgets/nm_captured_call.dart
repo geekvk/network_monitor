@@ -1,42 +1,5 @@
-import 'package:flutter/foundation.dart';
-
-@immutable
-class NmCapturedCall {
-  const NmCapturedCall({
-    required this.id,
-    required this.method,
-    required this.path,
-    required this.host,
-    required this.timestampLabel,
-    this.query,
-    this.durationLabel,
-    this.sizeLabel,
-    this.statusCode,
-    this.isPending = false,
-    this.errorType,
-    this.requestBody,
-    this.responseBody,
-  });
-
-  final String id;
-  final String method;
-  final String path;
-  final String? query;
-  final String host;
-  final String timestampLabel;
-  final String? durationLabel;
-  final String? sizeLabel;
-  final int? statusCode;
-  final bool isPending;
-  final String? errorType;
-
-  /// Raw request / response bodies (usually JSON). Null when there was none.
-  final String? requestBody;
-  final String? responseBody;
-
-  bool get isSuccess => !isPending && statusCode != null && statusCode! >= 200 && statusCode! < 300;
-  bool get isFailed => !isPending && (statusCode == null || statusCode! >= 400);
-}
+export '../../domain/entities/captured_call.dart';
+export '../../domain/entities/key_value_entry.dart';
 
 enum NmFilterCategory { all, c2xx, c3xx, c4xx, c5xx, errors }
 

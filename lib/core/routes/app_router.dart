@@ -1,9 +1,16 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:network_monitor/features/monitor/domain/entities/captured_call.dart';
+import 'package:network_monitor/features/monitor/domain/usecases/clear_calls.dart';
+import 'package:network_monitor/features/monitor/domain/usecases/get_call_by_id.dart';
+import 'package:network_monitor/features/monitor/domain/usecases/watch_calls.dart';
+import 'package:network_monitor/features/monitor/presentation/pages/call_not_found_screen.dart';
 import 'package:network_monitor/features/monitor/presentation/pages/populated_screen.dart';
 import 'package:network_monitor/features/monitor/presentation/pages/service_screen.dart';
+import 'package:network_monitor/features/monitor/presentation/viewmodels/call_detail_view_model.dart';
+import 'package:network_monitor/features/monitor/presentation/viewmodels/monitor_view_model.dart';
 import 'package:network_monitor/features/monitor/presentation/widgets/nm_call_detail.dart';
-import 'package:network_monitor/features/monitor/presentation/widgets/nm_captured_call.dart';
+import 'package:provider/provider.dart';
 
 import 'app_routes.dart';
 
@@ -14,7 +21,13 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.monitor,
       name: AppRoutes.monitorName,
-      builder: (context, state) => const PopulatedScreen(),
+      builder: (context, state) => ChangeNotifierProvider(
+        create: (c) => MonitorViewModel(
+          watchCalls: c.read<WatchCalls>(),
+          clearCalls: c.read<ClearCalls>(),
+        ),
+        child: const PopulatedScreen(),
+      ),
       routes: [
         // /service/:callId?tab=headers&direction=request
         GoRoute(
@@ -33,26 +46,26 @@ final GoRouter appRouter = GoRouter(
               NmDetailDirection.response,
             );
 
-            // `extra` is the call tapped in the list. It is lost on a deep link or
-            // web refresh; then ServiceScreen falls back to its sample detail.
-            // TODO: look the call up by state.pathParameters[AppRoutes.callIdParam]
-            // once a repository exists.
-            final detail = switch (state.extra) {
-              final NmCallDetailData d => d,
-              final NmCapturedCall c => NmCallDetailData.fromCapturedCall(c),
-              _ => null,
-            };
-
-            return detail == null
-                ? ServiceScreen(
-                    initialTab: initialTab,
-                    initialDirection: initialDirection,
-                  )
-                : ServiceScreen(
+            final callId = state.pathParameters[AppRoutes.callIdParam]!;
+            return ChangeNotifierProvider(
+              key: ValueKey(callId),
+              create: (c) => CallDetailViewModel(
+                callId: callId,
+                getCallById: c.read<GetCallById>(),
+                watchCalls: c.read<WatchCalls>(),
+              ),
+              child: Consumer<CallDetailViewModel>(
+                builder: (context, vm, _) {
+                  final detail = vm.detail;
+                  if (detail == null) return CallNotFoundScreen(callId: callId);
+                  return ServiceScreen(
                     detail: detail,
                     initialTab: initialTab,
                     initialDirection: initialDirection,
                   );
+                },
+              ),
+            );
           },
         ),
       ],
@@ -83,7 +96,6 @@ extension AppNavigation on BuildContext {
         if (tab != null) AppRoutes.tabQuery: tab.name,
         if (direction != null) AppRoutes.directionQuery: direction.name,
       },
-      extra: call,
     );
   }
 }

@@ -18,8 +18,45 @@ class NmKeyValueList extends StatelessWidget {
   Future<void> _copyEntry(BuildContext context, NmKeyValueEntry entry) async {
     await Clipboard.setData(ClipboardData(text: '${entry.key}: ${entry.value}'));
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Copied ${entry.key}')),
+    final nm = context.nm;
+    final textTheme = Theme.of(context).textTheme;
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.clearSnackBars();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Row(
+          children: [
+            Icon(
+              Icons.check,
+              size: NmSizes.icon,
+              color: Theme.of(context).colorScheme.onInverseSurface,
+            ),
+            const SizedBox(width: NmSpacing.s8),
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onInverseSurface,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  children: [
+                    const TextSpan(text: 'Copied '),
+                    TextSpan(
+                      text: entry.key,
+                      style: nm.mono.rowKey.copyWith(
+                        color: Theme.of(context).colorScheme.onInverseSurface,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 

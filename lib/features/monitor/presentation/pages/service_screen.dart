@@ -7,12 +7,13 @@ import '../widgets/nm_call_detail.dart';
 import '../widgets/nm_code_panel.dart';
 import '../widgets/nm_detail_summary_card.dart';
 import '../widgets/nm_direction_toggle.dart';
+import '../widgets/nm_info_table.dart';
 import '../widgets/nm_key_value_list.dart';
 
 class ServiceScreen extends StatefulWidget {
   const ServiceScreen({
     super.key,
-    this.detail = _sampleCartDetail,
+    required this.detail,
     this.initialTab = NmDetailTab.body,
     this.initialDirection = NmDetailDirection.response,
   });
@@ -149,45 +150,7 @@ class _ServiceScreenState extends State<ServiceScreen>
       0 => NmCodePanel(rawContent: _body),
       1 => NmKeyValueList(entries: _headers, emptyText: 'No headers'),
       2 => NmKeyValueList(entries: _cookies, emptyText: 'No cookies'),
-      _ => NmKeyValueList(entries: _info, emptyText: 'No info'),
+      _ => NmInfoTable(entries: _info, emptyText: 'No info'),
     };
   }
 }
-
-const NmCallDetailData _sampleCartDetail = NmCallDetailData(
-  method: 'GET',
-  path: '/carts/1',
-  fullUrl: 'https://api.example.com/carts/1',
-  statusCode: 200,
-  durationLabel: '1.48 s',
-  sizeLabel: '161 B',
-  responseBody: '''
-{
-  "id": 1,
-  "userId": 1,
-  "date": "2020-03-02T00:00:00.000Z",
-  "products": [
-    { "productId": 1, "quantity": 4 },
-    { "productId": 2, "quantity": 1 },
-    { "productId": 3, "quantity": 6 }
-  ],
-  "__v": 0
-}''',
-  responseHeaders: [
-    NmKeyValueEntry(key: 'content-type', value: 'application/json; charset=utf-8'),
-    NmKeyValueEntry(key: 'cache-control', value: 'no-cache'),
-    NmKeyValueEntry(key: 'x-powered-by', value: 'Express'),
-  ],
-  responseInfo: [
-    NmKeyValueEntry(key: 'protocol', value: 'HTTP/1.1'),
-    NmKeyValueEntry(key: 'remote-address', value: 'api.example.com'),
-  ],
-  requestHeaders: [
-    NmKeyValueEntry(key: 'accept', value: 'application/json'),
-    NmKeyValueEntry(key: 'user-agent', value: 'dio'),
-  ],
-  requestInfo: [
-    NmKeyValueEntry(key: 'method', value: 'GET'),
-    NmKeyValueEntry(key: 'url', value: 'https://api.example.com/carts/1'),
-  ],
-);
