@@ -1,0 +1,16 @@
+name: dio_traffic_example
+description: Setup guide and interactive preview for dio_traffic.
+publish_to: 'none'
+
+environment:
+  sdk: '^3.13.5'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: ^5.11.1
+  dio_traffic:
+    path: ..
+
+flutter:
+  uses-material-design: true
