@@ -1,24 +1,15 @@
 import 'package:flutter/foundation.dart';
 
-import 'nm_captured_call.dart';
+import '../../domain/entities/captured_call.dart';
+import '../../domain/entities/key_value_entry.dart';
+
+export '../../domain/entities/key_value_entry.dart';
 
 enum NmDetailDirection { request, response }
 
-/// Tabs on the detail screen, in display order (index matches the TabBar).
 enum NmDetailTab { body, headers, cookies, info }
 
 enum NmBodyFormat { pretty, raw }
-
-@immutable
-class NmKeyValueEntry {
-  const NmKeyValueEntry({
-    required this.key,
-    required this.value,
-  });
-
-  final String key;
-  final String value;
-}
 
 @immutable
 class NmCallDetailData {
@@ -41,8 +32,7 @@ class NmCallDetailData {
     this.responseInfo = const [],
   });
 
-  /// Builds a detail view from a list entry. Bodies, headers and cookies are empty
-  /// until the captured call model carries them.
+  /// Builds a detail view from a list entry.
   factory NmCallDetailData.fromCapturedCall(NmCapturedCall call) {
     final query = call.query;
     final fullUrl = 'https://${call.host}${call.path}'
@@ -58,6 +48,10 @@ class NmCallDetailData {
       sizeLabel: call.sizeLabel,
       requestBody: call.requestBody,
       responseBody: call.responseBody,
+      requestHeaders: call.requestHeaders,
+      responseHeaders: call.responseHeaders,
+      requestCookies: call.requestCookies,
+      responseCookies: call.responseCookies,
       requestInfo: [
         NmKeyValueEntry(key: 'method', value: call.method),
         NmKeyValueEntry(key: 'url', value: fullUrl),
